@@ -22,6 +22,9 @@ run();
 
 
 async function getUser(){
+     try {
+    // your fetch lines here
+  
 const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
 
 if (!response.ok) {
@@ -31,5 +34,9 @@ if (!response.ok) {
 const data = await response.json();
 console.log(data.name);
     }
+catch (error) {
+    console.log("Error:", error.message);
+  }
+}
 
 getUser();
