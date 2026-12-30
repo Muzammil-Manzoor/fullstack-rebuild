@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 function Header() {
   return (
     <header>
@@ -24,6 +26,30 @@ return(
 )
 }
 
+
+function QuantityPicker(){
+
+  const [quantity,setQuantity]=useState(1);
+
+  const addToggle=()=>setQuantity((previousQuantity) => previousQuantity + 1);
+  function subToggle(){
+      setQuantity((previousQuantity) => previousQuantity===1?1:previousQuantity-1 )
+
+
+  //   if (quantity===1)
+  //     return setQuantity(1);
+  //   else
+  //     setQuantity((previousQuantity) => previousQuantity-1 )
+  }
+  return<>
+
+  <button onClick={addToggle}>+</button>{quantity}
+  <button onClick={subToggle}>-</button>
+  </>
+
+}
+
+
 function App() {
   return <>
    <Header />
@@ -33,7 +59,7 @@ function App() {
     <ExpenseCard title="rice" amount={50} paid={false} />
 
   <ExpenseCard title="Food" amount={30} paid={true} />
-
+<QuantityPicker/>
  </>
 }
 
